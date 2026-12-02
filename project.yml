@@ -1,0 +1,27 @@
+name: CloudGlassMusic
+options:
+  bundleIdPrefix: com.cloudglass
+  deploymentTarget:
+    iOS: "18.0"
+  xcodeVersion: "26.0"
+
+targets:
+  CloudGlassMusic:
+    type: application
+    platform: iOS
+    sources:
+      - path: CloudGlassMusic
+    info:
+      path: CloudGlassMusic/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cloudglass.music
+        PRODUCT_NAME: CloudGlassMusic
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: CloudGlassMusic/Info.plist
