@@ -1,0 +1,53 @@
+name: Build iOS IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ipa:
+    name: Build Unsigned IPA (iOS 26 Liquid Glass)
+    runs-on: macos-26
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode & SDK version
+        run: |
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Build unsigned Release .app
+        run: |
+          xcodebuild \
+            -project CloudGlassMusic.xcodeproj \
+            -scheme CloudGlassMusic \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package Payload into IPA
+        run: |
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/CloudGlassMusic.app dist/Payload/
+          cd dist
+          zip -r -y CloudGlassMusic.ipa Payload
+          ls -lh CloudGlassMusic.ipa
+
+      - name: Upload CloudGlassMusic.ipa Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CloudGlassMusic-iOS-IPA
+          path: dist/CloudGlassMusic.ipa
+          retention-days: 30
