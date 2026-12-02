@@ -69,7 +69,7 @@ struct AdaptiveLiquidGlassModifier<S: Shape>: ViewModifier {
                     .blendMode(.plusLighter)
 
                     // Fresnel rim highlight
-                    shape.strokeBorder(
+                    shape.stroke(
                         LinearGradient(
                             colors: [
                                 Color.white.opacity(0.65),

@@ -216,7 +216,7 @@ final class NetEaseAPIClient {
         let json = try await requestJSON(path: "/recommend/songs")
         let data = json["data"] as? [String: Any]
         let rawSongs = (data?["dailySongs"] as? [[String: Any]]) ?? []
-        return rawSongs.compactMap(parseTrack)
+        return rawSongs.compactMap { parseTrack($0) }
     }
 
     func fetchTopLists() async throws -> [Playlist] {
@@ -258,7 +258,7 @@ final class NetEaseAPIClient {
             ]
         )
         let rawSongs = (json["songs"] as? [[String: Any]]) ?? []
-        return rawSongs.compactMap(parseTrack)
+        return rawSongs.compactMap { parseTrack($0) }
     }
 
     func fetchLikedTrackIDs(uid: Int) async throws -> Set<Int> {
@@ -294,7 +294,7 @@ final class NetEaseAPIClient {
         )
         let result = json["result"] as? [String: Any]
         let rawSongs = (result?["songs"] as? [[String: Any]]) ?? []
-        return rawSongs.compactMap(parseTrack)
+        return rawSongs.compactMap { parseTrack($0) }
     }
 
     func searchPlaylists(keywords: String, limit: Int = 20) async throws -> [Playlist] {

@@ -132,7 +132,7 @@ final class AuthManager {
         }
 
         try? await Task.sleep(for: .milliseconds(450))
-        if let url = URL(string: "orpheus://"), await UIApplication.shared.canOpenURL(url) {
+        if let url = URL(string: "orpheus://"), UIApplication.shared.canOpenURL(url) {
             await UIApplication.shared.open(url)
         } else {
             toastMessage = "未检测到网易云音乐 App，请用另一台设备扫码或使用 Cookie 登录。"
